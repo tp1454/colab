@@ -1,0 +1,1263 @@
+\documentclass[11pt]{article}
+
+    \usepackage[breakable]{tcolorbox}
+    \usepackage{parskip} % Stop auto-indenting (to mimic markdown behaviour)
+    
+
+    % Basic figure setup, for now with no caption control since it's done
+    % automatically by Pandoc (which extracts ![](path) syntax from Markdown).
+    \usepackage{graphicx}
+    % Keep aspect ratio if custom image width or height is specified
+    \setkeys{Gin}{keepaspectratio}
+    % Maintain compatibility with old templates. Remove in nbconvert 6.0
+    \let\Oldincludegraphics\includegraphics
+    % Ensure that by default, figures have no caption (until we provide a
+    % proper Figure object with a Caption API and a way to capture that
+    % in the conversion process - todo).
+    \usepackage{caption}
+    \DeclareCaptionFormat{nocaption}{}
+    \captionsetup{format=nocaption,aboveskip=0pt,belowskip=0pt}
+
+    \usepackage{float}
+    \floatplacement{figure}{H} % forces figures to be placed at the correct location
+    \usepackage{xcolor} % Allow colors to be defined
+    \usepackage{enumerate} % Needed for markdown enumerations to work
+    \usepackage{geometry} % Used to adjust the document margins
+    \usepackage{amsmath} % Equations
+    \usepackage{amssymb} % Equations
+    \usepackage{textcomp} % defines textquotesingle
+    % Hack from http://tex.stackexchange.com/a/47451/13684:
+    \AtBeginDocument{%
+        \def\PYZsq{\textquotesingle}% Upright quotes in Pygmentized code
+    }
+    \usepackage{upquote} % Upright quotes for verbatim code
+    \usepackage{eurosym} % defines \euro
+
+    \usepackage{iftex}
+    \ifPDFTeX
+        \usepackage[T1]{fontenc}
+        \IfFileExists{alphabeta.sty}{
+              \usepackage{alphabeta}
+          }{
+              \usepackage[mathletters]{ucs}
+              \usepackage[utf8x]{inputenc}
+          }
+    \else
+        \usepackage{fontspec}
+        \usepackage{unicode-math}
+    \fi
+
+    \usepackage{fancyvrb} % verbatim replacement that allows latex
+    \usepackage{grffile} % extends the file name processing of package graphics
+                         % to support a larger range
+    \makeatletter % fix for old versions of grffile with XeLaTeX
+    \@ifpackagelater{grffile}{2019/11/01}
+    {
+      % Do nothing on new versions
+    }
+    {
+      \def\Gread@@xetex#1{%
+        \IfFileExists{"\Gin@base".bb}%
+        {\Gread@eps{\Gin@base.bb}}%
+        {\Gread@@xetex@aux#1}%
+      }
+    }
+    \makeatother
+    \usepackage[Export]{adjustbox} % Used to constrain images to a maximum size
+    \adjustboxset{max size={0.9\linewidth}{0.9\paperheight}}
+
+    % The hyperref package gives us a pdf with properly built
+    % internal navigation ('pdf bookmarks' for the table of contents,
+    % internal cross-reference links, web links for URLs, etc.)
+    \usepackage{hyperref}
+    % The default LaTeX title has an obnoxious amount of whitespace. By default,
+    % titling removes some of it. It also provides customization options.
+    \usepackage{titling}
+    \usepackage{longtable} % longtable support required by pandoc >1.10
+    \usepackage{booktabs}  % table support for pandoc > 1.12.2
+    \usepackage{array}     % table support for pandoc >= 2.11.3
+    \usepackage{calc}      % table minipage width calculation for pandoc >= 2.11.1
+    \usepackage[inline]{enumitem} % IRkernel/repr support (it uses the enumerate* environment)
+    \usepackage[normalem]{ulem} % ulem is needed to support strikethroughs (\sout)
+                                % normalem makes italics be italics, not underlines
+    \usepackage{soul}      % strikethrough (\st) support for pandoc >= 3.0.0
+    \usepackage{mathrsfs}
+    
+
+    
+    % Colors for the hyperref package
+    \definecolor{urlcolor}{rgb}{0,.145,.698}
+    \definecolor{linkcolor}{rgb}{.71,0.21,0.01}
+    \definecolor{citecolor}{rgb}{.12,.54,.11}
+
+    % ANSI colors
+    \definecolor{ansi-black}{HTML}{3E424D}
+    \definecolor{ansi-black-intense}{HTML}{282C36}
+    \definecolor{ansi-red}{HTML}{E75C58}
+    \definecolor{ansi-red-intense}{HTML}{B22B31}
+    \definecolor{ansi-green}{HTML}{00A250}
+    \definecolor{ansi-green-intense}{HTML}{007427}
+    \definecolor{ansi-yellow}{HTML}{DDB62B}
+    \definecolor{ansi-yellow-intense}{HTML}{B27D12}
+    \definecolor{ansi-blue}{HTML}{208FFB}
+    \definecolor{ansi-blue-intense}{HTML}{0065CA}
+    \definecolor{ansi-magenta}{HTML}{D160C4}
+    \definecolor{ansi-magenta-intense}{HTML}{A03196}
+    \definecolor{ansi-cyan}{HTML}{60C6C8}
+    \definecolor{ansi-cyan-intense}{HTML}{258F8F}
+    \definecolor{ansi-white}{HTML}{C5C1B4}
+    \definecolor{ansi-white-intense}{HTML}{A1A6B2}
+    \definecolor{ansi-default-inverse-fg}{HTML}{FFFFFF}
+    \definecolor{ansi-default-inverse-bg}{HTML}{000000}
+
+    % common color for the border for error outputs.
+    \definecolor{outerrorbackground}{HTML}{FFDFDF}
+
+    % commands and environments needed by pandoc snippets
+    % extracted from the output of `pandoc -s`
+    \providecommand{\tightlist}{%
+      \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+    \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+    % Add ',fontsize=\small' for more characters per line
+    \newenvironment{Shaded}{}{}
+    \newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{{#1}}}
+    \newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{{#1}}}}
+    \newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{{#1}}}
+    \newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{{#1}}}
+    \newcommand{\RegionMarkerTok}[1]{{#1}}
+    \newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\NormalTok}[1]{{#1}}
+
+    % Additional commands for more recent versions of Pandoc
+    \newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{{#1}}}
+    \newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{{#1}}}
+    \newcommand{\ImportTok}[1]{{#1}}
+    \newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{{#1}}}}
+    \newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{{#1}}}
+    \newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{{#1}}}
+    \newcommand{\BuiltInTok}[1]{{#1}}
+    \newcommand{\ExtensionTok}[1]{{#1}}
+    \newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{{#1}}}
+    \newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{{#1}}}
+    \newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \makeatletter
+    \newsavebox\pandoc@box
+    \newcommand*\pandocbounded[1]{%
+      \sbox\pandoc@box{#1}%
+      % scaling factors for width and height
+      \Gscale@div\@tempa\textheight{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+      \Gscale@div\@tempb\linewidth{\wd\pandoc@box}%
+      % select the smaller of both
+      \ifdim\@tempb\p@<\@tempa\p@
+        \let\@tempa\@tempb
+      \fi
+      % scaling accordingly (\@tempa < 1)
+      \ifdim\@tempa\p@<\p@
+        \scalebox{\@tempa}{\usebox\pandoc@box}%
+      % scaling not needed, use as it is
+      \else
+        \usebox{\pandoc@box}%
+      \fi
+    }
+    \makeatother
+
+    % Define a nice break command that doesn't care if a line doesn't already
+    % exist.
+    \def\br{\hspace*{\fill} \\* }
+    % Math Jax compatibility definitions
+    \def\gt{>}
+    \def\lt{<}
+    \let\Oldtex\TeX
+    \let\Oldlatex\LaTeX
+    \renewcommand{\TeX}{\textrm{\Oldtex}}
+    \renewcommand{\LaTeX}{\textrm{\Oldlatex}}
+    % Document parameters
+    % Document title
+    \title{av-maketing}
+    
+    
+    
+    
+    
+    
+    
+% Pygments definitions
+\makeatletter
+\def\PY@reset{\let\PY@it=\relax \let\PY@bf=\relax%
+    \let\PY@ul=\relax \let\PY@tc=\relax%
+    \let\PY@bc=\relax \let\PY@ff=\relax}
+\def\PY@tok#1{\csname PY@tok@#1\endcsname}
+\def\PY@toks#1+{\ifx\relax#1\empty\else%
+    \PY@tok{#1}\expandafter\PY@toks\fi}
+\def\PY@do#1{\PY@bc{\PY@tc{\PY@ul{%
+    \PY@it{\PY@bf{\PY@ff{#1}}}}}}}
+\def\PY#1#2{\PY@reset\PY@toks#1+\relax+\PY@do{#2}}
+
+\@namedef{PY@tok@w}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.73,0.73}{##1}}}
+\@namedef{PY@tok@c}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cp}{\def\PY@tc##1{\textcolor[rgb]{0.61,0.40,0.00}{##1}}}
+\@namedef{PY@tok@k}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kt}{\def\PY@tc##1{\textcolor[rgb]{0.69,0.00,0.25}{##1}}}
+\@namedef{PY@tok@o}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ow}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@nb}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nf}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@ne}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.80,0.25,0.22}{##1}}}
+\@namedef{PY@tok@nv}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@no}{\def\PY@tc##1{\textcolor[rgb]{0.53,0.00,0.00}{##1}}}
+\@namedef{PY@tok@nl}{\def\PY@tc##1{\textcolor[rgb]{0.46,0.46,0.00}{##1}}}
+\@namedef{PY@tok@ni}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.44,0.44,0.44}{##1}}}
+\@namedef{PY@tok@na}{\def\PY@tc##1{\textcolor[rgb]{0.41,0.47,0.13}{##1}}}
+\@namedef{PY@tok@nt}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nd}{\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@s}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sd}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@si}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.64,0.35,0.47}{##1}}}
+\@namedef{PY@tok@se}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.67,0.36,0.12}{##1}}}
+\@namedef{PY@tok@sr}{\def\PY@tc##1{\textcolor[rgb]{0.64,0.35,0.47}{##1}}}
+\@namedef{PY@tok@ss}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sx}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@m}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@gh}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gu}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.50,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gd}{\def\PY@tc##1{\textcolor[rgb]{0.63,0.00,0.00}{##1}}}
+\@namedef{PY@tok@gi}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.52,0.00}{##1}}}
+\@namedef{PY@tok@gr}{\def\PY@tc##1{\textcolor[rgb]{0.89,0.00,0.00}{##1}}}
+\@namedef{PY@tok@ge}{\let\PY@it=\textit}
+\@namedef{PY@tok@gs}{\let\PY@bf=\textbf}
+\@namedef{PY@tok@ges}{\let\PY@bf=\textbf\let\PY@it=\textit}
+\@namedef{PY@tok@gp}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@go}{\def\PY@tc##1{\textcolor[rgb]{0.44,0.44,0.44}{##1}}}
+\@namedef{PY@tok@gt}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.27,0.87}{##1}}}
+\@namedef{PY@tok@err}{\def\PY@bc##1{{\setlength{\fboxsep}{\string -\fboxrule}\fcolorbox[rgb]{1.00,0.00,0.00}{1,1,1}{\strut ##1}}}}
+\@namedef{PY@tok@kc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kd}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kr}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@bp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@fm}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@vc}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vg}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vi}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vm}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sa}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sb}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sc}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@dl}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s2}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sh}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s1}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@mb}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mf}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mh}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mi}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@il}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mo}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ch}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cm}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cpf}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@c1}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+\@namedef{PY@tok@cs}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.24,0.48,0.48}{##1}}}
+
+\def\PYZbs{\char`\\}
+\def\PYZus{\char`\_}
+\def\PYZob{\char`\{}
+\def\PYZcb{\char`\}}
+\def\PYZca{\char`\^}
+\def\PYZam{\char`\&}
+\def\PYZlt{\char`\<}
+\def\PYZgt{\char`\>}
+\def\PYZsh{\char`\#}
+\def\PYZpc{\char`\%}
+\def\PYZdl{\char`\$}
+\def\PYZhy{\char`\-}
+\def\PYZsq{\char`\'}
+\def\PYZdq{\char`\"}
+\def\PYZti{\char`\~}
+% for compatibility with earlier versions
+\def\PYZat{@}
+\def\PYZlb{[}
+\def\PYZrb{]}
+\makeatother
+
+
+    % For linebreaks inside Verbatim environment from package fancyvrb.
+    \makeatletter
+        \newbox\Wrappedcontinuationbox
+        \newbox\Wrappedvisiblespacebox
+        \newcommand*\Wrappedvisiblespace {\textcolor{red}{\textvisiblespace}}
+        \newcommand*\Wrappedcontinuationsymbol {\textcolor{red}{\llap{\tiny$\m@th\hookrightarrow$}}}
+        \newcommand*\Wrappedcontinuationindent {3ex }
+        \newcommand*\Wrappedafterbreak {\kern\Wrappedcontinuationindent\copy\Wrappedcontinuationbox}
+        % Take advantage of the already applied Pygments mark-up to insert
+        % potential linebreaks for TeX processing.
+        %        {, <, #, %, $, ' and ": go to next line.
+        %        _, }, ^, &, >, - and ~: stay at end of broken line.
+        % Use of \textquotesingle for straight quote.
+        \newcommand*\Wrappedbreaksatspecials {%
+            \def\PYGZus{\discretionary{\char`\_}{\Wrappedafterbreak}{\char`\_}}%
+            \def\PYGZob{\discretionary{}{\Wrappedafterbreak\char`\{}{\char`\{}}%
+            \def\PYGZcb{\discretionary{\char`\}}{\Wrappedafterbreak}{\char`\}}}%
+            \def\PYGZca{\discretionary{\char`\^}{\Wrappedafterbreak}{\char`\^}}%
+            \def\PYGZam{\discretionary{\char`\&}{\Wrappedafterbreak}{\char`\&}}%
+            \def\PYGZlt{\discretionary{}{\Wrappedafterbreak\char`\<}{\char`\<}}%
+            \def\PYGZgt{\discretionary{\char`\>}{\Wrappedafterbreak}{\char`\>}}%
+            \def\PYGZsh{\discretionary{}{\Wrappedafterbreak\char`\#}{\char`\#}}%
+            \def\PYGZpc{\discretionary{}{\Wrappedafterbreak\char`\%}{\char`\%}}%
+            \def\PYGZdl{\discretionary{}{\Wrappedafterbreak\char`\$}{\char`\$}}%
+            \def\PYGZhy{\discretionary{\char`\-}{\Wrappedafterbreak}{\char`\-}}%
+            \def\PYGZsq{\discretionary{}{\Wrappedafterbreak\textquotesingle}{\textquotesingle}}%
+            \def\PYGZdq{\discretionary{}{\Wrappedafterbreak\char`\"}{\char`\"}}%
+            \def\PYGZti{\discretionary{\char`\~}{\Wrappedafterbreak}{\char`\~}}%
+        }
+        % Some characters . , ; ? ! / are not pygmentized.
+        % This macro makes them "active" and they will insert potential linebreaks
+        \newcommand*\Wrappedbreaksatpunct {%
+            \lccode`\~`\.\lowercase{\def~}{\discretionary{\hbox{\char`\.}}{\Wrappedafterbreak}{\hbox{\char`\.}}}%
+            \lccode`\~`\,\lowercase{\def~}{\discretionary{\hbox{\char`\,}}{\Wrappedafterbreak}{\hbox{\char`\,}}}%
+            \lccode`\~`\;\lowercase{\def~}{\discretionary{\hbox{\char`\;}}{\Wrappedafterbreak}{\hbox{\char`\;}}}%
+            \lccode`\~`\:\lowercase{\def~}{\discretionary{\hbox{\char`\:}}{\Wrappedafterbreak}{\hbox{\char`\:}}}%
+            \lccode`\~`\?\lowercase{\def~}{\discretionary{\hbox{\char`\?}}{\Wrappedafterbreak}{\hbox{\char`\?}}}%
+            \lccode`\~`\!\lowercase{\def~}{\discretionary{\hbox{\char`\!}}{\Wrappedafterbreak}{\hbox{\char`\!}}}%
+            \lccode`\~`\/\lowercase{\def~}{\discretionary{\hbox{\char`\/}}{\Wrappedafterbreak}{\hbox{\char`\/}}}%
+            \catcode`\.\active
+            \catcode`\,\active
+            \catcode`\;\active
+            \catcode`\:\active
+            \catcode`\?\active
+            \catcode`\!\active
+            \catcode`\/\active
+            \lccode`\~`\~
+        }
+    \makeatother
+
+    \let\OriginalVerbatim=\Verbatim
+    \makeatletter
+    \renewcommand{\Verbatim}[1][1]{%
+        %\parskip\z@skip
+        \sbox\Wrappedcontinuationbox {\Wrappedcontinuationsymbol}%
+        \sbox\Wrappedvisiblespacebox {\FV@SetupFont\Wrappedvisiblespace}%
+        \def\FancyVerbFormatLine ##1{\hsize\linewidth
+            \vtop{\raggedright\hyphenpenalty\z@\exhyphenpenalty\z@
+                \doublehyphendemerits\z@\finalhyphendemerits\z@
+                \strut ##1\strut}%
+        }%
+        % If the linebreak is at a space, the latter will be displayed as visible
+        % space at end of first line, and a continuation symbol starts next line.
+        % Stretch/shrink are however usually zero for typewriter font.
+        \def\FV@Space {%
+            \nobreak\hskip\z@ plus\fontdimen3\font minus\fontdimen4\font
+            \discretionary{\copy\Wrappedvisiblespacebox}{\Wrappedafterbreak}
+            {\kern\fontdimen2\font}%
+        }%
+
+        % Allow breaks at special characters using \PYG... macros.
+        \Wrappedbreaksatspecials
+        % Breaks at punctuation characters . , ; ? ! and / need catcode=\active
+        \OriginalVerbatim[#1,codes*=\Wrappedbreaksatpunct]%
+    }
+    \makeatother
+
+    % Exact colors from NB
+    \definecolor{incolor}{HTML}{303F9F}
+    \definecolor{outcolor}{HTML}{D84315}
+    \definecolor{cellborder}{HTML}{CFCFCF}
+    \definecolor{cellbackground}{HTML}{F7F7F7}
+
+    % prompt
+    \makeatletter
+    \newcommand{\boxspacing}{\kern\kvtcb@left@rule\kern\kvtcb@boxsep}
+    \makeatother
+    \newcommand{\prompt}[4]{
+        {\ttfamily\llap{{\color{#2}[#3]:\hspace{3pt}#4}}\vspace{-\baselineskip}}
+    }
+    
+
+    
+    % Prevent overflowing lines due to hard-to-break entities
+    \sloppy
+    % Setup hyperref package
+    \hypersetup{
+      breaklinks=true,  % so long urls are correctly broken across lines
+      colorlinks=true,
+      urlcolor=urlcolor,
+      linkcolor=linkcolor,
+      citecolor=citecolor,
+      }
+    % Slightly bigger margins than the latex defaults
+    
+    \geometry{verbose,tmargin=1in,bmargin=1in,lmargin=1in,rmargin=1in}
+    
+    
+
+\begin{document}
+    
+    \maketitle
+    
+    
+
+    
+    \hypertarget{autoviz-exploratory-analysis-marketing-campaign}{%
+\section{AutoViz exploratory analysis --- Marketing
+Campaign}\label{autoviz-exploratory-analysis-marketing-campaign}}
+
+This notebook uses AutoViz to generate an automatic EDA for
+\texttt{marketing\_campaign.csv}.
+
+Notes - Activate your virtual environment first if you use one. -
+AutoViz can work directly from a CSV path or a pandas DataFrame. - We
+will detect a common target column (e.g., \texttt{Response}) if present.
+
+    \hypertarget{what-is-autoviz-how-it-works-and-what-it-does-here}{%
+\subsection{What is AutoViz, how it works, and what it does
+here}\label{what-is-autoviz-how-it-works-and-what-it-does-here}}
+
+AutoViz is a Python library for automated exploratory data analysis
+(EDA). It scans a dataset, infers data types, summarizes distributions,
+explores relationships (optionally with a target/label), and produces a
+curated set of visualizations automatically.
+
+How AutoViz works (high level) - Input: either a file path (CSV/TSV) or
+an in-memory pandas DataFrame. - Type inference: detects numeric
+vs.~categorical vs.~date-like columns and computes summary stats and
+missingness. - Target-aware EDA: when a dependent variable (depVar) is
+provided (e.g., \texttt{Response}), AutoViz focuses on relationships to
+the target (e.g., correlations for numeric, group comparisons for
+categorical). - Plots: univariate (hist/box/bar), bivariate
+(scatter/violin), correlation heatmaps, and others. It can sample or cap
+analysis via \texttt{max\_rows\_analyzed}/\texttt{max\_cols\_analyzed}
+for speed. - Output: renders plots inline and can save them to a
+directory.
+
+What it does in this notebook - Environment setup (Cell 2): shows how to
+activate your venv and install AutoViz with pip. - Install check (Cell
+3): imports AutoViz or installs it programmatically if missing, then
+prints the version. - Data loading (Cell 4): loads
+\texttt{marketing\_campaign.csv} (tries TSV then comma), auto-detects a
+likely target column (e.g., \texttt{Response}). - AutoViz run (Cell 5):
+invokes \texttt{AutoViz} on the loaded DataFrame, passing the detected
+target (if any) and saving plots to \texttt{av\_marketing\_plots/} with
+SVG format. Parameters like \texttt{max\_rows\_analyzed} control
+performance. - Notes \& outputs (Cell 6): explains where plots are saved
+and how to tweak parameters or set a different target.
+
+Tips - If your file is comma-separated, AutoViz still works; we try TSV
+first only because this dataset is often TSV. Adjust \texttt{sep} if
+needed. - To force a specific target, set
+\texttt{depVar=\textquotesingle{}Response\textquotesingle{}} (or your
+label name) in Cell 5. - If you need fewer plots, reduce
+\texttt{verbose} or the analysis caps; if you want PNG outputs instead
+of SVG, change \texttt{chart\_format}.
+
+    \hypertarget{environment-setup}{%
+\subsection{Environment setup}\label{environment-setup}}
+
+If you use a venv in this workspace, activate it before installing
+packages (bash):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{source}\NormalTok{ /home/tp\_ubuntu/colab/.venv/bin/activate}
+\end{Highlighting}
+\end{Shaded}
+
+Then install AutoViz if it's not already installed:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{pip}\NormalTok{ install }\AttributeTok{{-}{-}upgrade}\NormalTok{ pip}
+\ExtensionTok{pip}\NormalTok{ install autoviz}
+\end{Highlighting}
+\end{Shaded}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{1}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} Install AutoViz in\PYZhy{}notebook (optional). Comment this out if already installed.}
+\PY{c+c1}{\PYZsh{} Note: This will respect the currently active interpreter/venv.}
+\PY{k}{try}\PY{p}{:}
+    \PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{autoviz}
+\PY{k}{except} \PY{n+ne}{ImportError}\PY{p}{:}
+    \PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{sys}\PY{o}{,}\PY{+w}{ }\PY{n+nn}{subprocess}
+    \PY{n+nb}{print}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Installing AutoViz...}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+    \PY{n}{subprocess}\PY{o}{.}\PY{n}{check\PYZus{}call}\PY{p}{(}\PY{p}{[}\PY{n}{sys}\PY{o}{.}\PY{n}{executable}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZhy{}m}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{pip}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{install}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{autoviz}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)}
+    \PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{autoviz}  \PY{c+c1}{\PYZsh{} retry}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{AutoViz version:}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n+nb}{getattr}\PY{p}{(}\PY{n}{autoviz}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZus{}\PYZus{}version\PYZus{}\PYZus{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{unknown}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Installing AutoViz{\ldots}
+Collecting autoviz
+Collecting autoviz
+  Downloading autoviz-0.1.905-py3-none-any.whl.metadata (14 kB)
+Collecting xlrd (from autoviz)
+  Downloading xlrd-2.0.2-py2.py3-none-any.whl.metadata (3.5 kB)
+  Downloading autoviz-0.1.905-py3-none-any.whl.metadata (14 kB)
+Collecting xlrd (from autoviz)
+  Downloading xlrd-2.0.2-py2.py3-none-any.whl.metadata (3.5 kB)
+Collecting wordcloud (from autoviz)
+  Downloading wordcloud-1.9.4-cp312-cp312-
+manylinux\_2\_17\_x86\_64.manylinux2014\_x86\_64.whl.metadata (3.4 kB)
+Collecting emoji (from autoviz)
+Collecting wordcloud (from autoviz)
+  Downloading wordcloud-1.9.4-cp312-cp312-
+manylinux\_2\_17\_x86\_64.manylinux2014\_x86\_64.whl.metadata (3.4 kB)
+Collecting emoji (from autoviz)
+  Downloading emoji-2.15.0-py3-none-any.whl.metadata (5.7 kB)
+Collecting pyamg (from autoviz)
+  Downloading
+pyamg-5.3.0-cp312-cp312-manylinux\_2\_24\_x86\_64.manylinux\_2\_28\_x86\_64.whl.metadata
+(8.1 kB)
+Requirement already satisfied: scikit-learn in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from autoviz) (1.7.2)
+  Downloading emoji-2.15.0-py3-none-any.whl.metadata (5.7 kB)
+Collecting pyamg (from autoviz)
+  Downloading
+pyamg-5.3.0-cp312-cp312-manylinux\_2\_24\_x86\_64.manylinux\_2\_28\_x86\_64.whl.metadata
+(8.1 kB)
+Requirement already satisfied: scikit-learn in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from autoviz) (1.7.2)
+Collecting statsmodels (from autoviz)
+  Downloading statsmodels-0.14.5-cp312-cp312-
+manylinux2014\_x86\_64.manylinux\_2\_17\_x86\_64.manylinux\_2\_28\_x86\_64.whl.metadata
+(9.5 kB)
+Collecting nltk (from autoviz)
+Collecting statsmodels (from autoviz)
+  Downloading statsmodels-0.14.5-cp312-cp312-
+manylinux2014\_x86\_64.manylinux\_2\_17\_x86\_64.manylinux\_2\_28\_x86\_64.whl.metadata
+(9.5 kB)
+Collecting nltk (from autoviz)
+  Downloading nltk-3.9.2-py3-none-any.whl.metadata (3.2 kB)
+Collecting textblob (from autoviz)
+  Downloading textblob-0.19.0-py3-none-any.whl.metadata (4.4 kB)
+  Downloading nltk-3.9.2-py3-none-any.whl.metadata (3.2 kB)
+Collecting textblob (from autoviz)
+  Downloading textblob-0.19.0-py3-none-any.whl.metadata (4.4 kB)
+Collecting xgboost<1.7,>=0.82 (from autoviz)
+  Downloading xgboost-1.6.2-py3-none-manylinux2014\_x86\_64.whl.metadata (1.8 kB)
+Collecting fsspec>=0.8.3 (from autoviz)
+Collecting xgboost<1.7,>=0.82 (from autoviz)
+  Downloading xgboost-1.6.2-py3-none-manylinux2014\_x86\_64.whl.metadata (1.8 kB)
+Collecting fsspec>=0.8.3 (from autoviz)
+  Downloading fsspec-2025.9.0-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: typing-extensions>=4.1.1 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from autoviz) (4.15.0)
+  Downloading fsspec-2025.9.0-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: typing-extensions>=4.1.1 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from autoviz) (4.15.0)
+Collecting pandas-dq>=1.29 (from autoviz)
+  Downloading pandas\_dq-1.29-py3-none-any.whl.metadata (19 kB)
+Requirement already satisfied: numpy>=1.24.0 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from autoviz) (2.3.3)
+Collecting hvplot>=0.9.2 (from autoviz)
+Collecting pandas-dq>=1.29 (from autoviz)
+  Downloading pandas\_dq-1.29-py3-none-any.whl.metadata (19 kB)
+Requirement already satisfied: numpy>=1.24.0 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from autoviz) (2.3.3)
+Collecting hvplot>=0.9.2 (from autoviz)
+  Downloading hvplot-0.12.1-py3-none-any.whl.metadata (19 kB)
+Collecting holoviews>=1.16.0 (from autoviz)
+  Downloading hvplot-0.12.1-py3-none-any.whl.metadata (19 kB)
+Collecting holoviews>=1.16.0 (from autoviz)
+  Downloading holoviews-1.21.0-py3-none-any.whl.metadata (10 kB)
+Collecting panel>=1.4.0 (from autoviz)
+  Downloading holoviews-1.21.0-py3-none-any.whl.metadata (10 kB)
+Collecting panel>=1.4.0 (from autoviz)
+  Downloading panel-1.8.2-py3-none-any.whl.metadata (15 kB)
+Requirement already satisfied: pandas>=2.0 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from autoviz) (2.3.2)
+Requirement already satisfied: matplotlib>3.7.4 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from autoviz) (3.10.6)
+Requirement already satisfied: seaborn>0.12.2 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from autoviz) (0.13.2)
+Requirement already satisfied: scipy in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+xgboost<1.7,>=0.82->autoviz) (1.16.2)
+Collecting bokeh>=3.1 (from holoviews>=1.16.0->autoviz)
+  Downloading bokeh-3.8.0-py3-none-any.whl.metadata (10 kB)
+  Downloading panel-1.8.2-py3-none-any.whl.metadata (15 kB)
+Requirement already satisfied: pandas>=2.0 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from autoviz) (2.3.2)
+Requirement already satisfied: matplotlib>3.7.4 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from autoviz) (3.10.6)
+Requirement already satisfied: seaborn>0.12.2 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from autoviz) (0.13.2)
+Requirement already satisfied: scipy in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+xgboost<1.7,>=0.82->autoviz) (1.16.2)
+Collecting bokeh>=3.1 (from holoviews>=1.16.0->autoviz)
+  Downloading bokeh-3.8.0-py3-none-any.whl.metadata (10 kB)
+Collecting colorcet (from holoviews>=1.16.0->autoviz)
+  Downloading colorcet-3.1.0-py3-none-any.whl.metadata (6.3 kB)
+Requirement already satisfied: packaging in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+holoviews>=1.16.0->autoviz) (25.0)
+Collecting param<3.0,>=2.0 (from holoviews>=1.16.0->autoviz)
+Collecting colorcet (from holoviews>=1.16.0->autoviz)
+  Downloading colorcet-3.1.0-py3-none-any.whl.metadata (6.3 kB)
+Requirement already satisfied: packaging in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+holoviews>=1.16.0->autoviz) (25.0)
+Collecting param<3.0,>=2.0 (from holoviews>=1.16.0->autoviz)
+  Downloading param-2.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting pyviz-comms>=2.1 (from holoviews>=1.16.0->autoviz)
+  Downloading pyviz\_comms-3.0.6-py3-none-any.whl.metadata (7.7 kB)
+Requirement already satisfied: Jinja2>=2.9 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+bokeh>=3.1->holoviews>=1.16.0->autoviz) (3.1.6)
+Requirement already satisfied: contourpy>=1.2 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+bokeh>=3.1->holoviews>=1.16.0->autoviz) (1.3.3)
+  Downloading param-2.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting pyviz-comms>=2.1 (from holoviews>=1.16.0->autoviz)
+  Downloading pyviz\_comms-3.0.6-py3-none-any.whl.metadata (7.7 kB)
+Requirement already satisfied: Jinja2>=2.9 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+bokeh>=3.1->holoviews>=1.16.0->autoviz) (3.1.6)
+Requirement already satisfied: contourpy>=1.2 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+bokeh>=3.1->holoviews>=1.16.0->autoviz) (1.3.3)
+Collecting narwhals>=1.13 (from bokeh>=3.1->holoviews>=1.16.0->autoviz)
+  Downloading narwhals-2.7.0-py3-none-any.whl.metadata (11 kB)
+Requirement already satisfied: pillow>=7.1.0 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+bokeh>=3.1->holoviews>=1.16.0->autoviz) (11.3.0)
+Requirement already satisfied: PyYAML>=3.10 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+bokeh>=3.1->holoviews>=1.16.0->autoviz) (6.0.2)
+Requirement already satisfied: tornado>=6.2 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+bokeh>=3.1->holoviews>=1.16.0->autoviz) (6.5.2)
+Collecting xyzservices>=2021.09.1 (from bokeh>=3.1->holoviews>=1.16.0->autoviz)
+Collecting narwhals>=1.13 (from bokeh>=3.1->holoviews>=1.16.0->autoviz)
+  Downloading narwhals-2.7.0-py3-none-any.whl.metadata (11 kB)
+Requirement already satisfied: pillow>=7.1.0 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+bokeh>=3.1->holoviews>=1.16.0->autoviz) (11.3.0)
+Requirement already satisfied: PyYAML>=3.10 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+bokeh>=3.1->holoviews>=1.16.0->autoviz) (6.0.2)
+Requirement already satisfied: tornado>=6.2 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+bokeh>=3.1->holoviews>=1.16.0->autoviz) (6.5.2)
+Collecting xyzservices>=2021.09.1 (from bokeh>=3.1->holoviews>=1.16.0->autoviz)
+  Downloading xyzservices-2025.4.0-py3-none-any.whl.metadata (4.3 kB)
+Requirement already satisfied: MarkupSafe>=2.0 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+Jinja2>=2.9->bokeh>=3.1->holoviews>=1.16.0->autoviz) (3.0.2)
+Requirement already satisfied: cycler>=0.10 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+matplotlib>3.7.4->autoviz) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+matplotlib>3.7.4->autoviz) (4.60.0)
+Requirement already satisfied: kiwisolver>=1.3.1 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+matplotlib>3.7.4->autoviz) (1.4.9)
+Requirement already satisfied: pyparsing>=2.3.1 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+matplotlib>3.7.4->autoviz) (3.2.5)
+Requirement already satisfied: python-dateutil>=2.7 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+matplotlib>3.7.4->autoviz) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+pandas>=2.0->autoviz) (2025.2)
+Requirement already satisfied: tzdata>=2022.7 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+pandas>=2.0->autoviz) (2025.2)
+Requirement already satisfied: bleach in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+panel>=1.4.0->autoviz) (6.2.0)
+  Downloading xyzservices-2025.4.0-py3-none-any.whl.metadata (4.3 kB)
+Requirement already satisfied: MarkupSafe>=2.0 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+Jinja2>=2.9->bokeh>=3.1->holoviews>=1.16.0->autoviz) (3.0.2)
+Requirement already satisfied: cycler>=0.10 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+matplotlib>3.7.4->autoviz) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+matplotlib>3.7.4->autoviz) (4.60.0)
+Requirement already satisfied: kiwisolver>=1.3.1 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+matplotlib>3.7.4->autoviz) (1.4.9)
+Requirement already satisfied: pyparsing>=2.3.1 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+matplotlib>3.7.4->autoviz) (3.2.5)
+Requirement already satisfied: python-dateutil>=2.7 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+matplotlib>3.7.4->autoviz) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+pandas>=2.0->autoviz) (2025.2)
+Requirement already satisfied: tzdata>=2022.7 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+pandas>=2.0->autoviz) (2025.2)
+Requirement already satisfied: bleach in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+panel>=1.4.0->autoviz) (6.2.0)
+Collecting linkify-it-py (from panel>=1.4.0->autoviz)
+  Downloading linkify\_it\_py-2.0.3-py3-none-any.whl.metadata (8.5 kB)
+Collecting markdown (from panel>=1.4.0->autoviz)
+Collecting linkify-it-py (from panel>=1.4.0->autoviz)
+  Downloading linkify\_it\_py-2.0.3-py3-none-any.whl.metadata (8.5 kB)
+Collecting markdown (from panel>=1.4.0->autoviz)
+  Downloading markdown-3.9-py3-none-any.whl.metadata (5.1 kB)
+Collecting markdown-it-py (from panel>=1.4.0->autoviz)
+  Downloading markdown\_it\_py-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+  Downloading markdown-3.9-py3-none-any.whl.metadata (5.1 kB)
+Collecting markdown-it-py (from panel>=1.4.0->autoviz)
+  Downloading markdown\_it\_py-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting mdit-py-plugins (from panel>=1.4.0->autoviz)
+  Downloading mdit\_py\_plugins-0.5.0-py3-none-any.whl.metadata (2.8 kB)
+Requirement already satisfied: requests in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+panel>=1.4.0->autoviz) (2.32.5)
+Requirement already satisfied: tqdm in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+panel>=1.4.0->autoviz) (4.67.1)
+Requirement already satisfied: six>=1.5 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from python-
+dateutil>=2.7->matplotlib>3.7.4->autoviz) (1.17.0)
+Requirement already satisfied: joblib>=1.2.0 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from scikit-
+learn->autoviz) (1.5.2)
+Requirement already satisfied: threadpoolctl>=3.1.0 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from scikit-
+learn->autoviz) (3.6.0)
+Requirement already satisfied: webencodings in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+bleach->panel>=1.4.0->autoviz) (0.5.1)
+Collecting mdit-py-plugins (from panel>=1.4.0->autoviz)
+  Downloading mdit\_py\_plugins-0.5.0-py3-none-any.whl.metadata (2.8 kB)
+Requirement already satisfied: requests in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+panel>=1.4.0->autoviz) (2.32.5)
+Requirement already satisfied: tqdm in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+panel>=1.4.0->autoviz) (4.67.1)
+Requirement already satisfied: six>=1.5 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from python-
+dateutil>=2.7->matplotlib>3.7.4->autoviz) (1.17.0)
+Requirement already satisfied: joblib>=1.2.0 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from scikit-
+learn->autoviz) (1.5.2)
+Requirement already satisfied: threadpoolctl>=3.1.0 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from scikit-
+learn->autoviz) (3.6.0)
+Requirement already satisfied: webencodings in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+bleach->panel>=1.4.0->autoviz) (0.5.1)
+Collecting uc-micro-py (from linkify-it-py->panel>=1.4.0->autoviz)
+  Downloading uc\_micro\_py-1.0.3-py3-none-any.whl.metadata (2.0 kB)
+Collecting mdurl\textasciitilde{}=0.1 (from markdown-it-py->panel>=1.4.0->autoviz)
+Collecting uc-micro-py (from linkify-it-py->panel>=1.4.0->autoviz)
+  Downloading uc\_micro\_py-1.0.3-py3-none-any.whl.metadata (2.0 kB)
+Collecting mdurl\textasciitilde{}=0.1 (from markdown-it-py->panel>=1.4.0->autoviz)
+  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Collecting click (from nltk->autoviz)
+  Downloading click-8.3.0-py3-none-any.whl.metadata (2.6 kB)
+  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Collecting click (from nltk->autoviz)
+  Downloading click-8.3.0-py3-none-any.whl.metadata (2.6 kB)
+Collecting regex>=2021.8.3 (from nltk->autoviz)
+  Downloading regex-2025.9.18-cp312-cp312-
+manylinux2014\_x86\_64.manylinux\_2\_17\_x86\_64.manylinux\_2\_28\_x86\_64.whl.metadata
+(40 kB)
+Requirement already satisfied: charset\_normalizer<4,>=2 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+requests->panel>=1.4.0->autoviz) (3.4.3)
+Requirement already satisfied: idna<4,>=2.5 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+requests->panel>=1.4.0->autoviz) (3.10)
+Requirement already satisfied: urllib3<3,>=1.21.1 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+requests->panel>=1.4.0->autoviz) (2.5.0)
+Requirement already satisfied: certifi>=2017.4.17 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+requests->panel>=1.4.0->autoviz) (2025.8.3)
+Collecting patsy>=0.5.6 (from statsmodels->autoviz)
+Collecting regex>=2021.8.3 (from nltk->autoviz)
+  Downloading regex-2025.9.18-cp312-cp312-
+manylinux2014\_x86\_64.manylinux\_2\_17\_x86\_64.manylinux\_2\_28\_x86\_64.whl.metadata
+(40 kB)
+Requirement already satisfied: charset\_normalizer<4,>=2 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+requests->panel>=1.4.0->autoviz) (3.4.3)
+Requirement already satisfied: idna<4,>=2.5 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+requests->panel>=1.4.0->autoviz) (3.10)
+Requirement already satisfied: urllib3<3,>=1.21.1 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+requests->panel>=1.4.0->autoviz) (2.5.0)
+Requirement already satisfied: certifi>=2017.4.17 in
+/home/tp\_ubuntu/colab/.venv/lib/python3.12/site-packages (from
+requests->panel>=1.4.0->autoviz) (2025.8.3)
+Collecting patsy>=0.5.6 (from statsmodels->autoviz)
+  Downloading patsy-1.0.1-py2.py3-none-any.whl.metadata (3.3 kB)
+Downloading autoviz-0.1.905-py3-none-any.whl (67 kB)
+Downloading xgboost-1.6.2-py3-none-manylinux2014\_x86\_64.whl (255.9 MB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{0.0/255.9 MB}
+\textcolor{ansi-red}{?} eta \textcolor{ansi-cyan}{-:--:--}  Downloading patsy-1.0.1-py2.py3-none-
+any.whl.metadata (3.3 kB)
+Downloading autoviz-0.1.905-py3-none-any.whl (67 kB)
+Downloading xgboost-1.6.2-py3-none-manylinux2014\_x86\_64.whl (255.9 MB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{255.9/255.9 MB}
+\textcolor{ansi-red}{8.0 MB/s}  \textcolor{ansi-yellow}{0:00:32}m0:00:0100:01
+Downloading fsspec-2025.9.0-py3-none-any.whl (199 kB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{255.9/255.9 MB}
+\textcolor{ansi-red}{8.0 MB/s}  \textcolor{ansi-yellow}{0:00:32}m0:00:01
+Downloading fsspec-2025.9.0-py3-none-any.whl (199 kB)
+Downloading holoviews-1.21.0-py3-none-any.whl (5.9 MB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{0.0/5.9 MB}
+\textcolor{ansi-red}{?} eta \textcolor{ansi-cyan}{-:--:--}Downloading holoviews-1.21.0-py3-none-any.whl
+(5.9 MB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{5.9/5.9 MB}
+\textcolor{ansi-red}{8.1 MB/s}  \textcolor{ansi-yellow}{0:00:00} eta \textcolor{ansi-cyan}{0:00:01}
+Downloading param-2.2.1-py3-none-any.whl (119 kB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{5.9/5.9 MB}
+\textcolor{ansi-red}{8.1 MB/s}  \textcolor{ansi-yellow}{0:00:00} eta \textcolor{ansi-cyan}{0:00:01}
+Downloading param-2.2.1-py3-none-any.whl (119 kB)
+Downloading bokeh-3.8.0-py3-none-any.whl (7.2 MB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{0.0/7.2 MB}
+\textcolor{ansi-red}{?} eta \textcolor{ansi-cyan}{-:--:--}Downloading bokeh-3.8.0-py3-none-any.whl (7.2 MB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{7.2/7.2 MB}
+\textcolor{ansi-red}{8.0 MB/s}  \textcolor{ansi-yellow}{0:00:00} eta \textcolor{ansi-cyan}{0:00:01}
+Downloading hvplot-0.12.1-py3-none-any.whl (175 kB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{7.2/7.2 MB}
+\textcolor{ansi-red}{8.0 MB/s}  \textcolor{ansi-yellow}{0:00:00} eta \textcolor{ansi-cyan}{0:00:01}
+Downloading hvplot-0.12.1-py3-none-any.whl (175 kB)
+Downloading colorcet-3.1.0-py3-none-any.whl (260 kB)
+Downloading narwhals-2.7.0-py3-none-any.whl (412 kB)
+Downloading colorcet-3.1.0-py3-none-any.whl (260 kB)
+Downloading narwhals-2.7.0-py3-none-any.whl (412 kB)
+Downloading pandas\_dq-1.29-py3-none-any.whl (29 kB)
+Downloading panel-1.8.2-py3-none-any.whl (30.1 MB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{0.0/30.1 MB}
+\textcolor{ansi-red}{?} eta \textcolor{ansi-cyan}{-:--:--}Downloading pandas\_dq-1.29-py3-none-any.whl (29
+kB)
+Downloading panel-1.8.2-py3-none-any.whl (30.1 MB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{30.1/30.1 MB}
+\textcolor{ansi-red}{7.5 MB/s}  \textcolor{ansi-yellow}{0:00:04}m0:00:0100:01
+Downloading pyviz\_comms-3.0.6-py3-none-any.whl (84 kB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{30.1/30.1 MB}
+\textcolor{ansi-red}{7.5 MB/s}  \textcolor{ansi-yellow}{0:00:04}m0:00:01
+Downloading pyviz\_comms-3.0.6-py3-none-any.whl (84 kB)
+Downloading xyzservices-2025.4.0-py3-none-any.whl (90 kB)
+Downloading emoji-2.15.0-py3-none-any.whl (608 kB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{608.4/608.4 kB}
+\textcolor{ansi-red}{5.5 MB/s}  \textcolor{ansi-yellow}{0:00:00}
+Downloading xyzservices-2025.4.0-py3-none-any.whl (90 kB)
+Downloading emoji-2.15.0-py3-none-any.whl (608 kB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{608.4/608.4 kB}
+\textcolor{ansi-red}{5.5 MB/s}  \textcolor{ansi-yellow}{0:00:00}
+Downloading linkify\_it\_py-2.0.3-py3-none-any.whl (19 kB)
+Downloading markdown-3.9-py3-none-any.whl (107 kB)
+Downloading markdown\_it\_py-4.0.0-py3-none-any.whl (87 kB)
+Downloading linkify\_it\_py-2.0.3-py3-none-any.whl (19 kB)
+Downloading markdown-3.9-py3-none-any.whl (107 kB)
+Downloading markdown\_it\_py-4.0.0-py3-none-any.whl (87 kB)
+Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Downloading mdit\_py\_plugins-0.5.0-py3-none-any.whl (57 kB)
+Downloading nltk-3.9.2-py3-none-any.whl (1.5 MB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{0.0/1.5 MB}
+\textcolor{ansi-red}{?} eta \textcolor{ansi-cyan}{-:--:--}Downloading mdurl-0.1.2-py3-none-any.whl (10.0
+kB)
+Downloading mdit\_py\_plugins-0.5.0-py3-none-any.whl (57 kB)
+Downloading nltk-3.9.2-py3-none-any.whl (1.5 MB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{1.5/1.5 MB}
+\textcolor{ansi-red}{7.9 MB/s}  \textcolor{ansi-yellow}{0:00:00}
+Downloading regex-2025.9.18-cp312-cp312-
+manylinux2014\_x86\_64.manylinux\_2\_17\_x86\_64.manylinux\_2\_28\_x86\_64.whl (802 kB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{802.0/802.0 kB}
+\textcolor{ansi-red}{6.1 MB/s}  \textcolor{ansi-yellow}{0:00:00}
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{1.5/1.5 MB}
+\textcolor{ansi-red}{7.9 MB/s}  \textcolor{ansi-yellow}{0:00:00}
+Downloading regex-2025.9.18-cp312-cp312-
+manylinux2014\_x86\_64.manylinux\_2\_17\_x86\_64.manylinux\_2\_28\_x86\_64.whl (802 kB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{802.0/802.0 kB}
+\textcolor{ansi-red}{6.1 MB/s}  \textcolor{ansi-yellow}{0:00:00}
+Downloading click-8.3.0-py3-none-any.whl (107 kB)
+Downloading
+pyamg-5.3.0-cp312-cp312-manylinux\_2\_24\_x86\_64.manylinux\_2\_28\_x86\_64.whl (1.9 MB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{0.0/1.9 MB}
+\textcolor{ansi-red}{?} eta \textcolor{ansi-cyan}{-:--:--}Downloading click-8.3.0-py3-none-any.whl (107 kB)
+Downloading
+pyamg-5.3.0-cp312-cp312-manylinux\_2\_24\_x86\_64.manylinux\_2\_28\_x86\_64.whl (1.9 MB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{1.9/1.9 MB}
+\textcolor{ansi-red}{6.3 MB/s}  \textcolor{ansi-yellow}{0:00:00} eta \textcolor{ansi-cyan}{0:00:01}
+Downloading statsmodels-0.14.5-cp312-cp312-
+manylinux2014\_x86\_64.manylinux\_2\_17\_x86\_64.manylinux\_2\_28\_x86\_64.whl (10.4 MB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{1.9/1.9 MB}
+\textcolor{ansi-red}{6.3 MB/s}  \textcolor{ansi-yellow}{0:00:00} eta \textcolor{ansi-cyan}{0:00:01}
+Downloading statsmodels-0.14.5-cp312-cp312-
+manylinux2014\_x86\_64.manylinux\_2\_17\_x86\_64.manylinux\_2\_28\_x86\_64.whl (10.4 MB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{10.4/10.4 MB}
+\textcolor{ansi-red}{7.9 MB/s}  \textcolor{ansi-yellow}{0:00:01}eta \textcolor{ansi-cyan}{0:00:01}
+Downloading patsy-1.0.1-py2.py3-none-any.whl (232 kB)
+Downloading textblob-0.19.0-py3-none-any.whl (624 kB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{10.4/10.4 MB}
+\textcolor{ansi-red}{7.9 MB/s}  \textcolor{ansi-yellow}{0:00:01}
+Downloading patsy-1.0.1-py2.py3-none-any.whl (232 kB)
+Downloading textblob-0.19.0-py3-none-any.whl (624 kB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{624.3/624.3 kB}
+\textcolor{ansi-red}{8.0 MB/s}  \textcolor{ansi-yellow}{0:00:00}
+Downloading uc\_micro\_py-1.0.3-py3-none-any.whl (6.2 kB)
+Downloading
+wordcloud-1.9.4-cp312-cp312-manylinux\_2\_17\_x86\_64.manylinux2014\_x86\_64.whl (539
+kB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{539.2/539.2 kB}
+\textcolor{ansi-red}{8.1 MB/s}  \textcolor{ansi-yellow}{0:00:00}
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{624.3/624.3 kB}
+\textcolor{ansi-red}{8.0 MB/s}  \textcolor{ansi-yellow}{0:00:00}
+Downloading uc\_micro\_py-1.0.3-py3-none-any.whl (6.2 kB)
+Downloading
+wordcloud-1.9.4-cp312-cp312-manylinux\_2\_17\_x86\_64.manylinux2014\_x86\_64.whl (539
+kB)
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{539.2/539.2 kB}
+\textcolor{ansi-red}{8.1 MB/s}  \textcolor{ansi-yellow}{0:00:00}
+Downloading xlrd-2.0.2-py2.py3-none-any.whl (96 kB)
+Downloading xlrd-2.0.2-py2.py3-none-any.whl (96 kB)
+Installing collected packages: xyzservices, xlrd, uc-micro-py, regex, patsy,
+param, narwhals, mdurl, markdown, fsspec, emoji, colorcet, click, xgboost,
+pyviz-comms, pyamg, nltk, markdown-it-py, linkify-it-py, wordcloud, textblob,
+statsmodels, pandas-dq, mdit-py-plugins, bokeh, panel, holoviews, hvplot,
+autoviz
+   \textcolor{ansi-red-intense}{━━━━━}\textcolor{ansi-red-intense}{╸}\textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{
+4/29} [patsy]Installing collected packages: xyzservices, xlrd, uc-micro-py,
+regex, patsy, param, narwhals, mdurl, markdown, fsspec, emoji, colorcet, click,
+xgboost, pyviz-comms, pyamg, nltk, markdown-it-py, linkify-it-py, wordcloud,
+textblob, statsmodels, pandas-dq, mdit-py-plugins, bokeh, panel, holoviews,
+hvplot, autoviz
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{29/29}
+[autoviz]7/29 [hvplot]ws]s]
+Successfully installed autoviz-0.1.905 bokeh-3.8.0 click-8.3.0
+colorcet-3.1.0 emoji-2.15.0 fsspec-2025.9.0 holoviews-1.21.0 hvplot-0.12.1
+linkify-it-py-2.0.3 markdown-3.9 markdown-it-py-4.0.0 mdit-py-plugins-0.5.0
+mdurl-0.1.2 narwhals-2.7.0 nltk-3.9.2 pandas-dq-1.29 panel-1.8.2 param-2.2.1
+patsy-1.0.1 pyamg-5.3.0 pyviz-comms-3.0.6 regex-2025.9.18 statsmodels-0.14.5
+textblob-0.19.0 uc-micro-py-1.0.3 wordcloud-1.9.4 xgboost-1.6.2 xlrd-2.0.2
+xyzservices-2025.4.0
+   \textcolor{ansi-black-intense}{━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━} \textcolor{ansi-green}{29/29}
+[autoviz]7/29 [hvplot]
+Successfully installed autoviz-0.1.905 bokeh-3.8.0 click-8.3.0
+colorcet-3.1.0 emoji-2.15.0 fsspec-2025.9.0 holoviews-1.21.0 hvplot-0.12.1
+linkify-it-py-2.0.3 markdown-3.9 markdown-it-py-4.0.0 mdit-py-plugins-0.5.0
+mdurl-0.1.2 narwhals-2.7.0 nltk-3.9.2 pandas-dq-1.29 panel-1.8.2 param-2.2.1
+patsy-1.0.1 pyamg-5.3.0 pyviz-comms-3.0.6 regex-2025.9.18 statsmodels-0.14.5
+textblob-0.19.0 uc-micro-py-1.0.3 wordcloud-1.9.4 xgboost-1.6.2 xlrd-2.0.2
+xyzservices-2025.4.0
+Imported v0.1.905. Please call AutoViz in this sequence:
+    AV = AutoViz\_Class()
+    \%matplotlib inline
+    dfte = AV.AutoViz(filename, sep=',', depVar='', dfte=None, header=0,
+verbose=1, lowess=False,
+               chart\_format='svg',max\_rows\_analyzed=150000,max\_cols\_analyzed=30,
+save\_plot\_dir=None)
+AutoViz version: 0.1.905
+Imported v0.1.905. Please call AutoViz in this sequence:
+    AV = AutoViz\_Class()
+    \%matplotlib inline
+    dfte = AV.AutoViz(filename, sep=',', depVar='', dfte=None, header=0,
+verbose=1, lowess=False,
+               chart\_format='svg',max\_rows\_analyzed=150000,max\_cols\_analyzed=30,
+save\_plot\_dir=None)
+AutoViz version: 0.1.905
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{2}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} Load data and detect target}
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{os}
+\PY{k+kn}{import}\PY{+w}{ }\PY{n+nn}{pandas}\PY{+w}{ }\PY{k}{as}\PY{+w}{ }\PY{n+nn}{pd}
+
+\PY{n}{csv\PYZus{}path} \PY{o}{=} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{marketing\PYZus{}campaign.csv}\PY{l+s+s1}{\PYZsq{}}
+\PY{k}{if} \PY{o+ow}{not} \PY{n}{os}\PY{o}{.}\PY{n}{path}\PY{o}{.}\PY{n}{exists}\PY{p}{(}\PY{n}{csv\PYZus{}path}\PY{p}{)}\PY{p}{:}
+    \PY{c+c1}{\PYZsh{} also try relative path from sv\PYZhy{}maketing notebook folder}
+    \PY{n}{alt\PYZus{}path} \PY{o}{=} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{/home/tp\PYZus{}ubuntu/colab/week3/marketing\PYZus{}campaign.csv}\PY{l+s+s1}{\PYZsq{}}
+    \PY{k}{if} \PY{n}{os}\PY{o}{.}\PY{n}{path}\PY{o}{.}\PY{n}{exists}\PY{p}{(}\PY{n}{alt\PYZus{}path}\PY{p}{)}\PY{p}{:}
+        \PY{n}{csv\PYZus{}path} \PY{o}{=} \PY{n}{alt\PYZus{}path}
+    \PY{k}{else}\PY{p}{:}
+        \PY{k}{raise} \PY{n+ne}{FileNotFoundError}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Could not find }\PY{l+s+si}{\PYZob{}}\PY{n}{csv\PYZus{}path}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{ or }\PY{l+s+si}{\PYZob{}}\PY{n}{alt\PYZus{}path}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} Try TSV first, then fallback to CSV}
+\PY{k}{try}\PY{p}{:}
+    \PY{n}{df} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{read\PYZus{}csv}\PY{p}{(}\PY{n}{csv\PYZus{}path}\PY{p}{,} \PY{n}{sep}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+se}{\PYZbs{}t}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+    \PY{k}{if} \PY{n}{df}\PY{o}{.}\PY{n}{shape}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{]} \PY{o}{==} \PY{l+m+mi}{1}\PY{p}{:}
+        \PY{c+c1}{\PYZsh{} not TSV, try comma separated}
+        \PY{n}{df} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{read\PYZus{}csv}\PY{p}{(}\PY{n}{csv\PYZus{}path}\PY{p}{)}
+\PY{k}{except} \PY{n+ne}{Exception}\PY{p}{:}
+    \PY{n}{df} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{read\PYZus{}csv}\PY{p}{(}\PY{n}{csv\PYZus{}path}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} Detect a target/response column from common names}
+\PY{n}{possible\PYZus{}targets} \PY{o}{=} \PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Response}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{response}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Purchased}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{purchased}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{target}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Target}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}
+\PY{n}{target} \PY{o}{=} \PY{k+kc}{None}
+\PY{k}{for} \PY{n}{c} \PY{o+ow}{in} \PY{n}{possible\PYZus{}targets}\PY{p}{:}
+    \PY{k}{if} \PY{n}{c} \PY{o+ow}{in} \PY{n}{df}\PY{o}{.}\PY{n}{columns}\PY{p}{:}
+        \PY{n}{target} \PY{o}{=} \PY{n}{c}
+        \PY{k}{break}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Loaded}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{csv\PYZus{}path}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{shape=}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{df}\PY{o}{.}\PY{n}{shape}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{target=}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{target}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Loaded marketing\_campaign.csv shape= (2240, 29) target= Response
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{3}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} Run AutoViz on the DataFrame}
+\PY{k+kn}{from}\PY{+w}{ }\PY{n+nn}{autoviz}\PY{n+nn}{.}\PY{n+nn}{AutoViz\PYZus{}Class}\PY{+w}{ }\PY{k+kn}{import} \PY{n}{AutoViz\PYZus{}Class}
+
+\PY{n}{AV} \PY{o}{=} \PY{n}{AutoViz\PYZus{}Class}\PY{p}{(}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} AutoViz can take either a filename (filename) or DataFrame (df).}
+\PY{c+c1}{\PYZsh{} We\PYZsq{}ll pass the DataFrame for flexibility and set max\PYZus{}rows\PYZus{}analyzed for speed if needed.}
+\PY{n}{charts} \PY{o}{=} \PY{n}{AV}\PY{o}{.}\PY{n}{AutoViz}\PY{p}{(}
+    \PY{n}{filename}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,}
+    \PY{n}{sep}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+se}{\PYZbs{}t}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,}
+    \PY{n}{depVar}\PY{o}{=}\PY{n}{target}\PY{p}{,}   \PY{c+c1}{\PYZsh{} can be None}
+    \PY{n}{dfte}\PY{o}{=}\PY{n}{df}\PY{p}{,}
+    \PY{n}{header}\PY{o}{=}\PY{l+m+mi}{0}\PY{p}{,}
+    \PY{n}{verbose}\PY{o}{=}\PY{l+m+mi}{1}\PY{p}{,}
+    \PY{n}{lowess}\PY{o}{=}\PY{k+kc}{False}\PY{p}{,}
+    \PY{n}{chart\PYZus{}format}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{svg}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,}
+    \PY{n}{max\PYZus{}rows\PYZus{}analyzed}\PY{o}{=}\PY{l+m+mi}{200000}\PY{p}{,}
+    \PY{n}{max\PYZus{}cols\PYZus{}analyzed}\PY{o}{=}\PY{l+m+mi}{100}\PY{p}{,}
+    \PY{n}{save\PYZus{}plot\PYZus{}dir}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{av\PYZus{}marketing\PYZus{}plots}\PY{l+s+s1}{\PYZsq{}}
+\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{AutoViz completed. Plots saved to av\PYZus{}marketing\PYZus{}plots/.}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Shape of your Data Set loaded: (2240, 29)
+\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#
+\#\#\#\#\#\#\#
+\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\# C L A S S I F Y I N G  V A R I A B L E S
+\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#
+\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#
+\#\#\#\#\#\#\#
+Classifying variables in data set{\ldots}
+    Number of Numeric Columns =  1
+    Number of Integer-Categorical Columns =  15
+    Number of String-Categorical Columns =  2
+    Number of Factor-Categorical Columns =  0
+    Number of String-Boolean Columns =  0
+    Number of Numeric-Boolean Columns =  6
+    Number of Discrete String Columns =  1
+    Number of NLP String Columns =  0
+    Number of Date Time Columns =  0
+    Number of ID Columns =  1
+    Number of Columns to Delete =  2
+    28 Predictors classified{\ldots}
+        3 variable(s) removed since they were ID or low-information variables
+        List of variables removed: ['ID', 'Z\_CostContact', 'Z\_Revenue']
+
+\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\# Binary\_Classification problem \#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#
+To fix these data quality issues in the dataset, import FixDQ from autoviz{\ldots}
+There are 182 duplicate rows in your dataset
+    Alert: Dropping duplicate rows can sometimes cause your column data types to
+change to object!
+    All variables classified into correct types.
+    \end{Verbatim}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+<pandas.io.formats.style.Styler at 0x77f9a4338290>
+    \end{Verbatim}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+[nltk\_data] Downloading collection 'popular'
+[nltk\_data]    |
+[nltk\_data]    | Downloading package cmudict to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/cmudict.zip.
+[nltk\_data]    | Downloading package gazetteers to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/cmudict.zip.
+[nltk\_data]    | Downloading package gazetteers to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/gazetteers.zip.
+[nltk\_data]    | Downloading package genesis to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/gazetteers.zip.
+[nltk\_data]    | Downloading package genesis to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/genesis.zip.
+[nltk\_data]    | Downloading package gutenberg to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/genesis.zip.
+[nltk\_data]    | Downloading package gutenberg to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/gutenberg.zip.
+[nltk\_data]    | Downloading package inaugural to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/gutenberg.zip.
+[nltk\_data]    | Downloading package inaugural to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/inaugural.zip.
+[nltk\_data]    | Downloading package movie\_reviews to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/inaugural.zip.
+[nltk\_data]    | Downloading package movie\_reviews to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/movie\_reviews.zip.
+[nltk\_data]    | Downloading package names to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/movie\_reviews.zip.
+[nltk\_data]    | Downloading package names to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/names.zip.
+[nltk\_data]    | Downloading package shakespeare to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/names.zip.
+[nltk\_data]    | Downloading package shakespeare to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/shakespeare.zip.
+[nltk\_data]    | Downloading package stopwords to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/shakespeare.zip.
+[nltk\_data]    | Downloading package stopwords to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/stopwords.zip.
+[nltk\_data]    | Downloading package treebank to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/stopwords.zip.
+[nltk\_data]    | Downloading package treebank to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/treebank.zip.
+[nltk\_data]    | Downloading package twitter\_samples to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/treebank.zip.
+[nltk\_data]    | Downloading package twitter\_samples to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/twitter\_samples.zip.
+[nltk\_data]    |   Unzipping corpora/twitter\_samples.zip.
+[nltk\_data]    | Downloading package omw to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    | Downloading package omw to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    | Downloading package omw-1.4 to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    | Downloading package omw-1.4 to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    | Downloading package wordnet to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    | Downloading package wordnet to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    | Downloading package wordnet2021 to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    | Downloading package wordnet2021 to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    | Downloading package wordnet31 to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    | Downloading package wordnet31 to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    | Downloading package wordnet\_ic to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    | Downloading package wordnet\_ic to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/wordnet\_ic.zip.
+[nltk\_data]    | Downloading package words to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/wordnet\_ic.zip.
+[nltk\_data]    | Downloading package words to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/words.zip.
+[nltk\_data]    | Downloading package maxent\_ne\_chunker to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping corpora/words.zip.
+[nltk\_data]    | Downloading package maxent\_ne\_chunker to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping chunkers/maxent\_ne\_chunker.zip.
+[nltk\_data]    | Downloading package punkt to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping chunkers/maxent\_ne\_chunker.zip.
+[nltk\_data]    | Downloading package punkt to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping tokenizers/punkt.zip.
+[nltk\_data]    | Downloading package snowball\_data to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    |   Unzipping tokenizers/punkt.zip.
+[nltk\_data]    | Downloading package snowball\_data to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    | Downloading package averaged\_perceptron\_tagger to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+[nltk\_data]    | Downloading package averaged\_perceptron\_tagger to
+[nltk\_data]    |     /home/tp\_ubuntu/nltk\_data{\ldots}
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Could not draw wordcloud plot for Dt\_Customer.
+Looks like you are missing some required data for this feature.
+
+To download the necessary data, simply run
+
+    python -m textblob.download\_corpora
+
+or use the NLTK downloader to download the missing data:
+http://nltk.org/data.html
+If this doesn't fix the problem, file an issue at
+https://github.com/sloria/TextBlob/issues.
+
+All Plots done
+Time to run AutoViz = 38 seconds
+
+ \#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\# AUTO VISUALIZATION Completed \#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#\#
+AutoViz completed. Plots saved to av\_marketing\_plots/.
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+[nltk\_data]    |   Unzipping taggers/averaged\_perceptron\_tagger.zip.
+[nltk\_data]    |
+[nltk\_data]  Done downloading collection popular
+    \end{Verbatim}
+
+    \hypertarget{notes-outputs}{%
+\subsection{Notes \& outputs}\label{notes-outputs}}
+
+\begin{itemize}
+\tightlist
+\item
+  AutoViz generated visualizations into the
+  \texttt{av\_marketing\_plots/} directory.
+\item
+  If \texttt{target} was detected (e.g., \texttt{Response}), AutoViz
+  used it for dependent-variable aware plots.
+\item
+  If you encounter memory/performance constraints, reduce
+  \texttt{max\_rows\_analyzed} or \texttt{max\_cols\_analyzed}.
+\item
+  To re-run with a different target, set \texttt{depVar} explicitly in
+  the AutoViz call.
+\end{itemize}
+
+
+    % Add a bibliography block to the postdoc
+    
+    
+    
+\end{document}

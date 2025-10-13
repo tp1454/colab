@@ -1,0 +1,16 @@
+Problem: LaTeX Error: Command \h unavailable in encoding T1.
+Action checklist:
+1. Confirm engine: am I using pdfLaTeX? (If I can switch, prefer XeLaTeX or LuaLaTeX.)
+2. If staying on pdfLaTeX:
+   - Ensure: \usepackage[T1,T5]{fontenc}
+   - Ensure: \usepackage[utf8]{inputenc}
+   - Add: \AtBeginDocument{\fontencoding{T5}\selectfont}
+3. Remove or reorder any later package that might reset encoding (e.g., another font package).
+4. Recompile. If error persists, search document for an early forced font selection (grep for \fontencoding or \selectfont).
+5. (Optional) Quick test: insert \makeatletter\show\h\makeatother just after \begin{document} to confirm macro now exists (remove after testing).
+If using XeLaTeX/LuaLaTeX instead:
+   - Do NOT load inputenc/fontenc.
+   - Use fontspec: \usepackage{fontspec}
+   - Pick a font with Vietnamese coverage: \setmainfont{Times New Roman} (or DejaVu Serif, Libertinus Serif, Noto Serif).
+   - Recompile with xelatex or lualatex.
+Goal: Make T5 (pdfLaTeX) or a full Unicode OpenType font (Xe/LuaLaTeX) active before typesetting Vietnamese.

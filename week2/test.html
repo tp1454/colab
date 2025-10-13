@@ -1,0 +1,87 @@
+<p class="calibre6">1 Introduction <span class="calibre7">3</span></p>
+<p class="calibre6">2 Getting Started <span class="calibre7">3</span></p>
+<p class="calibre8">2.1   SPIM . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     3</p>
+<p class="calibre6">3 Classes <span class="calibre7">4</span></p>
+<p class="calibre8">3.1 <span class="calibre7">Features . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  4</span></p>
+<p class="calibre8">3.2 <span class="calibre7">Inheritance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  5</span></p>
+<p class="calibre6">4 Types <span class="calibre7">6</span></p>
+<p class="calibre8">4.1 <span class="calibre7">SELF TYPE . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  6</span></p>
+<p class="calibre8">4.2 <span class="calibre7">Type Checking . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  7</span></p>
+<p class="calibre6">5 Attributes <span class="calibre7">7</span></p>
+<p class="calibre8">5.1 <span class="calibre7">Void . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  8</span></p>
+<p class="calibre6">6 Methods <span class="calibre7">8</span></p>
+<p class="calibre6">7 Expressions <span class="calibre7">9</span></p>
+<p class="calibre8">7.1 <span class="calibre7">Constants . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  9</span></p>
+<p class="calibre8">7.2 <span class="calibre7">Identifiers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  9</span></p>
+<p class="calibre8">7.3 <span class="calibre7">Assignment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  9</span></p>
+<p class="calibre8">7.4 <span class="calibre7">Dispatch . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  9</span></p>
+<p class="calibre8">7.5 <span class="calibre7">Conditionals . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  10</span></p>
+<p class="calibre8">7.6 <span class="calibre7">Loops . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  11</span></p>
+<p class="calibre8">7.7 <span class="calibre7">Blocks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  11</span></p>
+<p class="calibre8">7.8 <span class="calibre7">Let . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  11</span></p>
+<p class="calibre8">7.9 <span class="calibre7">Case . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  11</span></p>
+<p class="calibre8">7.10 New . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . <span class="calibre7">12</span></p>
+<p class="calibre8">7.11 Isvoid . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . <span class="calibre7">12</span></p>
+<p class="calibre8">7.12 Arithmetic and Comparison Operations . . . . . . . . . . . . . . . . . . . . . . . . . . . . <span class="calibre7">13</span></p>
+<p class="calibre9"><span class="calibre10">∗</span> <span class="calibre11">Copyright c</span> <span class="calibre11"></span><span class="calibre11">1995-2016 by Alex Aiken. All rights reserved.</span></p>
+<p class="calibre1"> </p>
+<p class="calibre1">1</p>
+<p id="page_2" class="calibre6">8 Basic Classes <span class="calibre7">13</span></p>
+<p class="calibre8">8.1 <span class="calibre7">Object . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  13</span></p>
+<p class="calibre8">8.2 <span class="calibre7">IO . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  13</span></p>
+<p class="calibre8">8.3 <span class="calibre7">Int . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  14</span></p>
+<p class="calibre8">8.4 <span class="calibre7">String . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  14</span></p>
+<p class="calibre8">8.5 <span class="calibre7">Bool . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  14</span></p>
+<p class="calibre6">9 Main Class <span class="calibre7">14</span></p>
+<p class="calibre6 tablecontent">1 Introduction <span class="calibre7 tablecontent">3</span></p>
+<p class="calibre6 tablecontent">2 Getting Started <span class="calibre7 tablecontent">3</span></p>
+<p class="calibre8 tablecontent">2.1   SPIM . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     3</p>
+<p class="calibre6 tablecontent">3 Classes <span class="calibre7 tablecontent">4</span></p>
+<p class="calibre8 tablecontent">3.1 <span class="calibre7 tablecontent">Features . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  4</span></p>
+<p class="calibre8 tablecontent">3.2 <span class="calibre7 tablecontent">Inheritance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  5</span></p>
+<p class="calibre6 tablecontent">4 Types <span class="calibre7 tablecontent">6</span></p>
+<p class="calibre8 tablecontent">4.1 <span class="calibre7 tablecontent">SELF TYPE . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  6</span></p>
+<p class="calibre8 tablecontent">4.2 <span class="calibre7 tablecontent">Type Checking . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  7</span></p>
+<p class="calibre6 tablecontent">5 Attributes <span class="calibre7 tablecontent">7</span></p>
+<p class="calibre8 tablecontent">5.1 <span class="calibre7 tablecontent">Void . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  8</span></p>
+<p class="calibre6 tablecontent">6 Methods <span class="calibre7 tablecontent">8</span></p>
+<p class="calibre6 tablecontent">7 Expressions <span class="calibre7 tablecontent">9</span></p>
+<p class="calibre8 tablecontent">7.1 <span class="calibre7 tablecontent">Constants . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  9</span></p>
+<p class="calibre8 tablecontent">7.2 <span class="calibre7 tablecontent">Identifiers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  9</span></p>
+<p class="calibre8 tablecontent">7.3 <span class="calibre7 tablecontent">Assignment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  9</span></p>
+<p class="calibre8 tablecontent">7.4 <span class="calibre7 tablecontent">Dispatch . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  9</span></p>
+<p class="calibre8 tablecontent">7.5 <span class="calibre7 tablecontent">Conditionals . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  10</span></p>
+<p class="calibre8 tablecontent">7.6 <span class="calibre7 tablecontent">Loops . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  11</span></p>
+<p class="calibre8 tablecontent">7.7 <span class="calibre7 tablecontent">Blocks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  11</span></p>
+<p class="calibre8 tablecontent">7.8 <span class="calibre7 tablecontent">Let . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  11</span></p>
+<p class="calibre8 tablecontent">7.9 <span class="calibre7 tablecontent">Case . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  11</span></p>
+<p class="calibre8 tablecontent">7.10 New . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . <span class="calibre7 tablecontent">12</span></p>
+<p class="calibre8 tablecontent">7.11 Isvoid . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . <span class="calibre7 tablecontent">12</span></p>
+<p class="calibre8 tablecontent">7.12 Arithmetic and Comparison Operations . . . . . . . . . . . . . . . . . . . . . . . . . . . . <span class="calibre7 tablecontent">13</span></p>
+<p class="calibre9 tablecontent"><span class="calibre10 tablecontent">∗</span> <span class="calibre11 tablecontent">Copyright c</span> <span class="calibre11 tablecontent"></span><span class="calibre11 tablecontent">1995-2016 by Alex Aiken. All rights reserved.</span></p>
+<p class="calibre1 tablecontent"> </p>
+<p class="calibre1 tablecontent">1</p>
+<p id="page_2" class="calibre6 tablecontent">8 Basic Classes <span class="calibre7 tablecontent">13</span></p>
+<p class="calibre8 tablecontent">8.1 <span class="calibre7 tablecontent">Object . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  13</span></p>
+<p class="calibre8 tablecontent">8.2 <span class="calibre7 tablecontent">IO . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  13</span></p>
+<p class="calibre8 tablecontent">8.3 <span class="calibre7 tablecontent">Int . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  14</span></p>
+<p class="calibre8 tablecontent">8.4 <span class="calibre7 tablecontent">String . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  14</span></p>
+<p class="calibre8 tablecontent">8.5 <span class="calibre7 tablecontent">Bool . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  14</span></p>
+<p class="calibre6 tablecontent">9 Main Class <span class="calibre7 tablecontent">14</span></p>
+<p class="calibre6 tablecontent">10 Lexical Structure <span class="calibre7 tablecontent">14</span></p>
+<p class="calibre8 tablecontent">10.1 Integers, Identifiers, and Special Notation . . . . . . . . . . . . . . . . . . . . . . . <span class="calibre7 tablecontent">15</span></p>
+<p class="calibre8 tablecontent">10.2 Strings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . <span class="calibre7 tablecontent">15</span></p>
+<p class="calibre8 tablecontent">10.3 Comments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . <span class="calibre7 tablecontent">15</span></p>
+<p class="calibre8 tablecontent">10.4 Keywords . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . <span class="calibre7 tablecontent">15</span></p>
+<p class="calibre8 tablecontent">10.5 White Space . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . <span class="calibre7 tablecontent">15</span></p>
+<p class="calibre6 tablecontent">11 Cool Syntax <span class="calibre7 tablecontent">17</span></p>
+<p class="calibre8 tablecontent">11.1 Precedence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . <span class="calibre7 tablecontent">17</span></p>
+<p class="calibre6 tablecontent">12 Type Rules <span class="calibre7 tablecontent">17</span></p>
+<p class="calibre8 tablecontent">12.1 Type Environments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . <span class="calibre7 tablecontent">17</span></p>
+<p class="calibre8 tablecontent">12.2 Type Checking Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . <span class="calibre7 tablecontent">18</span></p>
+<p class="calibre6 tablecontent">13 Operational Semantics <span class="calibre7 tablecontent">22</span></p>
+<p class="calibre8 tablecontent">13.1 Environment and the Store . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . <span class="calibre7 tablecontent">22</span></p>
+<p class="calibre8 tablecontent">13.2 Syntax for Cool Objects . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . <span class="calibre7 tablecontent">24</span></p>
+<p class="calibre8 tablecontent">13.3 Class definitions <span class="calibre7 tablecontent">. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  24</span></p>
+<p class="calibre8 tablecontent">13.4 Operational Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . <span class="calibre7 tablecontent">25</span></p>
+<p class="calibre6 tablecontent">14 Acknowledgements <span class="calibre7 tablecontent">30</span></p>

@@ -1,0 +1,92 @@
+% JOT nbconvert LaTeX template
+% Inherits from the default LaTeX template and adapts to jot.cls
+% Place next to jot.cls or ensure LaTeX can find jot.cls
+
+((*- extends 'latex/index.tex.j2' -*))
+
+((* block docclass *))
+% Use jot class; pass lineno for draft unless overridden via metadata
+\documentclass[lineno]{jot}
+((* endblock docclass *))
+
+((* block packages *))
+{{ super() }}
+% Additional packages that play nicely with jot.cls
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{upquote}
+\usepackage{amssymb,amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+% basic listings style (jot already sets one, this is a safe fallback)
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible}
+((* endblock packages *))
+
+((* block maketitle *))
+% Title/author metadata mapping from notebook metadata where possible
+% You can set these in notebook metadata under "metadata": {
+%   "title": "...", "authors": [{"name": "...", "affiliation": "..."}],
+%   "jot": {"articletype": "regular", "lineno": true, "runningtitle": "...", "runningauthor": "...",
+%           "details": {"volume":"vv","number":"nn","articleno":"aa","year":"yyyy","license":"ccby"}}
+% }
+
+% JOT specifics (safe defaults if not provided)
+\articletype{ {{ resources.metadata.get('jot', {}).get('articletype', 'regular') }} }
+
+% Running head (optional)
+\runningtitle{ {{ resources.metadata.get('jot', {}).get('runningtitle', resources.metadata.get('title', 'Notebook')) | escape_latex }} }
+\runningauthor{ {{ resources.metadata.get('jot', {}).get('runningauthor', 'Author') | escape_latex }} }
+
+% JOT details (optional; typically filled camera-ready)
+\jotdetails{
+  volume={{ resources.metadata.get('jot', {}).get('details', {}).get('volume', 'vv') }},
+  number={{ resources.metadata.get('jot', {}).get('details', {}).get('number', 'nn') }},
+  articleno={{ resources.metadata.get('jot', {}).get('details', {}).get('articleno', 'aa') }},
+  year={{ resources.metadata.get('jot', {}).get('details', {}).get('year', 'yyyy') }},
+  license={{ resources.metadata.get('jot', {}).get('details', {}).get('license', 'ccbyncnd') }}
+}
+
+% Title
+\title{ {{ resources.metadata.get('title', 'Notebook') | escape_latex }} }
+
+% Authors and affiliations
+% If authors metadata present, emit JOT author/affil lines
+((* if resources.metadata.get('authors') *))
+  ((* for a in resources.metadata.get('authors') *))
+    \author{ {{ a.get('name', '') | escape_latex }} }
+  ((* endfor *))
+  ((* set affils = [a.get('affiliation') for a in resources.metadata.get('authors') if a.get('affiliation')] *))
+  ((* if affils *))
+    ((* for af in affils *))
+      \affil{ {{ af | escape_latex }} }
+    ((* endfor *))
+  ((* endif *))
+((* else *))
+  \author{ {{ resources.metadata.get('author', 'Author') | escape_latex }} }
+((* endif *))
+
+\maketitle
+\urlstyle{rm}
+((* endblock maketitle *))
+
+((* block abstract *))
+% If "abstract" present in metadata, render as JOT abstract
+((* if resources.metadata.get('abstract') *))
+\begin{abstract}
+{{ resources.metadata.get('abstract') | escape_latex }}
+\end{abstract}
+((* endif *))
+((* endblock abstract *))
+
+((* block body *))
+{{ super() }}
+((* endblock body *))
+
+((* block bibliography *))
+% If metadata provides a bib file name, include it; default to bibliography
+((* set bibname = resources.metadata.get('jot', {}).get('bib', 'bibliography') *))
+\bibliography{ {{ bibname }} }
+((* endblock bibliography *))
