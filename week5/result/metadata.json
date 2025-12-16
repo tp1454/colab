@@ -1,0 +1,12 @@
+{
+  "environment": {
+    "python_version": "3.12.3 (main, Aug 14 2025, 17:47:21) [GCC 13.3.0]",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+  },
+  "iris_best": { "k": 3, "weights": "uniform" },
+  "iris_cv_best_mean": 0.9666666666666668,
+  "iris_test_accuracy": 0.9333333333333333,
+  "letter_best": { "k": 3, "weights": "distance" },
+  "letter_cv_best_mean": 0.9446875,
+  "letter_test_accuracy": 0.94875
+}
