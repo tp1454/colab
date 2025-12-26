@@ -67,4 +67,4 @@ target/
 
 # COVID-19 data files
 covid-data.csv
-covid-dead.csv
+covid_dead.csv
